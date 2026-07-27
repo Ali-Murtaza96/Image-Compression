@@ -1,0 +1,145 @@
+/* ── Main Window & Central Widget ── */
+QMainWindow {
+    background-color: #1a1a2e;
+}
+
+#centralWidget {
+    background-image:      url(':/background.jpg');
+    background-position:   center;
+    background-repeat:     no-repeat;
+    background-attachment: fixed;
+}
+
+/* ── Image Display Label ── */
+#imageLabel {
+    background-color: rgba(0, 0, 0, 0.45);
+    border:           2px solid rgba(255, 255, 255, 0.25);
+    border-radius:    14px;
+    color:            #dddddd;
+    font-size:        18px;
+    font-weight:      bold;
+}
+
+/* ── Status Label ── */
+#statusLabel {
+    background-color: rgba(0, 0, 0, 0.40);
+    border:           1px solid rgba(255, 255, 255, 0.15);
+    border-radius:    10px;
+    color:            #e0e0e0;
+    font-size:        14px;
+    font-weight:      normal;
+    padding:          10px 18px;
+    min-height:       20px;
+}
+
+/* ── Button Panel Container ── */
+#buttonPanel {
+    background-color: rgba(0, 0, 0, 0.40);
+    border:           1px solid rgba(255, 255, 255, 0.14);
+    border-radius:    14px;
+    padding:          14px 20px;
+    min-height:       72px;
+}
+
+/* ── Base Styles for Connected Buttons & Combo ── */
+QPushButton, QComboBox {
+    background-color: rgba(255, 255, 255, 0.18);
+    border:           2px solid rgba(255, 255, 255, 0.35);
+    border-right:     none; /* Removes double border in the middle */
+    border-radius:    0px;  /* Square corners by default for middle elements */
+    color:            #ffffff;
+    font-size:        15px;
+    font-weight:      bold;
+    min-height:       48px;
+}
+
+QPushButton {
+    padding: 14px 24px;
+    min-width: 120px;
+}
+
+QComboBox {
+    padding: 12px 18px;
+    min-width: 150px;
+    selection-background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Group Corner Rounding (The "Flex" Look) ── */
+QPushButton#btnLoad, QPushButton#btnCompress {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+QPushButton#btnProcess, QPushButton#btnOpenDir {
+    border-right: 2px solid rgba(255, 255, 255, 0.35); /* Cap the end */
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* ── Hover and Pressed States ── */
+QPushButton:hover, QComboBox:hover {
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+QPushButton#btnProcess:hover, QPushButton#btnOpenDir:hover {
+    border-right: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+QPushButton:pressed {
+    background-color: rgba(255, 255, 255, 0.50) !important;
+}
+
+QPushButton:disabled {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color:            rgba(255, 255, 255, 0.28);
+}
+
+/* ── Color Accents (Using !important to override the base) ── */
+QPushButton#btnLoad { background-color: rgba(66, 133, 244, 0.45); }
+QPushButton#btnLoad:hover { background-color: rgba(66, 133, 244, 0.70); }
+
+QPushButton#btnProcess { background-color: rgba(149, 97, 226, 0.40); }
+QPushButton#btnProcess:hover { background-color: rgba(149, 97, 226, 0.65); }
+
+QPushButton#btnCompress { background-color: rgba(52, 168, 83, 0.40); }
+QPushButton#btnCompress:hover { background-color: rgba(52, 168, 83, 0.65); }
+
+QPushButton#btnDecompress { background-color: rgba(251, 188, 4, 0.35); color: #fff8e1; }
+QPushButton#btnDecompress:hover { background-color: rgba(251, 188, 4, 0.60); }
+
+QPushButton#btnOpenDir { background-color: rgba(0, 150, 136, 0.40); }
+QPushButton#btnOpenDir:hover { background-color: rgba(0, 150, 136, 0.65); }
+
+/* ── ComboBox Dropdown Styling ── */
+QComboBox::drop-down {
+    subcontrol-origin:   padding;
+    subcontrol-position: top right;
+    width:               32px;
+    border-left:         1px solid rgba(255, 255, 255, 0.20);
+}
+
+QComboBox::down-arrow {
+    image:        none;
+    width:        0;
+    height:       0;
+    border-left:  6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top:   7px solid rgba(255, 255, 255, 0.80);
+    margin-right: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color:           rgba(25, 25, 45, 0.97);
+    border:                     1px solid rgba(255, 255, 255, 0.25);
+    border-radius:              8px;
+    color:                      #ffffff;
+    selection-background-color: rgba(66, 133, 244, 0.55);
+    padding:                    6px;
+    font-size:                  14px;
+    outline:                    none;
+}
+
+QComboBox QAbstractItemView::item {
+    padding:    10px 16px;
+    min-height: 34px;
+}
